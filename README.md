@@ -41,9 +41,15 @@ touchscreen may work, but have not been tried.
 
 ## How it works
 
-```
-Macro Deck host  --key images-->  Kindle Bridge plugin  --TCP 8197, JSON lines-->  Kindle client
-                 <--press/release--                     <--touch, battery--------
+```mermaid
+flowchart LR
+    host["Macro Deck host"]
+    plugin["Kindle Bridge plugin"]
+    kindle["Kindle client"]
+    host -- "key images" --> plugin
+    plugin -- "press, release" --> host
+    plugin -- "keys over TCP 8197" --> kindle
+    kindle -- "touch, battery" --> plugin
 ```
 
 | Folder | What it contains |
@@ -97,18 +103,7 @@ and change the values:
 
 ## Building from source
 
-The [release workflow](.github/workflows/release.yaml) builds everything when a version tag is
-pushed:
-
-```bash
-git tag v1.0.0
-```
-
-```bash
-git push origin v1.0.0
-```
-
-To build by hand, you need Go 1.25, the .NET 10 SDK and the `macrodeck-plugin` CLI.
+You need Go 1.25, the .NET 10 SDK and the `macrodeck-plugin` CLI.
 
 ```bash
 cd client && GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ../kindle-root/macrodeck/macrodeck-kindle .
