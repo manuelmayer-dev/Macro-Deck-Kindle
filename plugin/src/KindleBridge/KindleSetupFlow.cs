@@ -5,7 +5,7 @@ using MacroDeck.Sdk.ConfigFlow;
 
 namespace KindleBridge;
 
-// Generates the pairing token on the host so it never has to be typed on an e-ink keyboard.
+// Generates the secret a Kindle receives after pairing with a code, so it never has to be typed on an e-ink keyboard.
 public sealed class KindleSetupFlow : IConfigFlow
 {
 	public const string TokenKey = "pairing_token";
@@ -33,15 +33,10 @@ public sealed class KindleSetupFlow : IConfigFlow
 
 	private ConfigFlowStep PairStep()
 	{
-		var values = new List<ConfigFlowCopyValue>
-		{
-			new() { Label = Strings.Setup.Token(), Value = _token }
-		};
-		values.AddRange(LocalAddresses()
-			.Select(address => new ConfigFlowCopyValue
-			{
-				Label = Strings.Setup.Address(), Value = $"{address}:{PluginIntegration.Port}"
-			}));
+		// The addresses are for the Kindle's manual entry, when its network search finds nothing.
+		var values = LocalAddresses()
+			.Select(address => new ConfigFlowCopyValue { Label = Strings.Setup.Address(), Value = address })
+			.ToList();
 
 		return new ConfigFlowStep
 		{

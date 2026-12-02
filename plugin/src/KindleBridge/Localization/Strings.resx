@@ -21,10 +21,7 @@
     <value>Pair a Kindle</value>
   </data>
   <data name="Setup.Description" xml:space="preserve">
-    <value>Put the pairing token and one of the addresses below into the Kindle client's config, then finish setup.</value>
-  </data>
-  <data name="Setup.Token" xml:space="preserve">
-    <value>Pairing token</value>
+    <value>Finish setup, then start Macro Deck on the Kindle and pick this computer in its Hosts list. Macro Deck shows a code to type on the Kindle. If the Kindle does not find this computer, enter one of the addresses below under Address.</value>
   </data>
   <data name="Setup.Address" xml:space="preserve">
     <value>Address</value>
