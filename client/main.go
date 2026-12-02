@@ -3,7 +3,9 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"flag"
+	"io/fs"
 	"log"
 	"os"
 	"os/exec"
@@ -32,6 +34,10 @@ type config struct {
 func loadConfig(path string) (config, error) {
 	cfg := config{Port: 8197, Name: "Kindle", InvertColors: true}
 	data, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		// Hosts are paired on the Kindle now, so the file only matters for calibration and a custom name.
+		return cfg, nil
+	}
 	if err != nil {
 		return cfg, err
 	}
@@ -55,7 +61,7 @@ func lipc(args ...string) {
 }
 
 func main() {
-	configPath := flag.String("config", "config.json", "path to config.json")
+	configPath := flag.String("config", "config.json", "path to the optional config.json")
 	dryRun := flag.Bool("dry-run", false, "render frames to ./frame.png instead of the e-ink screen and skip touch input")
 	flag.Parse()
 
