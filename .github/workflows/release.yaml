@@ -53,11 +53,13 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: plugin/global.json
-      - name: Install the Macro Deck plugin CLI
-        run: dotnet tool install --global MacroDeck.Plugin.Cli --version "$MACRODECK_CLI_VERSION"
       - name: Test
         working-directory: plugin
-        run: dotnet test -c Release
+        run: |
+          dotnet restore -v normal
+          dotnet test -c Release --no-restore
+      - name: Install the Macro Deck plugin CLI
+        run: dotnet tool install --global MacroDeck.Plugin.Cli --version "$MACRODECK_CLI_VERSION"
       - name: Set the plugin version
         run: |
           version="${VERSION#v}"
