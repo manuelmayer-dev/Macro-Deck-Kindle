@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- The default-language file. Every translation is checked against it and the fallback chain ends
+       here, so it is required even for a plugin that ships one language. Add a language by adding
+       Localization/Strings.<culture>.resx beside it (Strings.de.resx, Strings.pt-BR.resx).
+       A dotted key becomes a nested class: Actions.LogMessage.Name is Strings.Actions.LogMessage.Name(). -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="Setup.Title" xml:space="preserve">
+    <value>Pair a Kindle</value>
+  </data>
+  <data name="Setup.Description" xml:space="preserve">
+    <value>Put the pairing token and one of the addresses below into the Kindle client's config, then finish setup.</value>
+  </data>
+  <data name="Setup.Token" xml:space="preserve">
+    <value>Pairing token</value>
+  </data>
+  <data name="Setup.Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Actions.SetOrientation.Name" xml:space="preserve">
+    <value>Set Kindle orientation</value>
+  </data>
+  <data name="Actions.SetOrientation.Description" xml:space="preserve">
+    <value>Turns the Kindle deck between portrait and landscape.</value>
+  </data>
+  <data name="Actions.SetOrientation.Label" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="Actions.SetOrientation.Toggle" xml:space="preserve">
+    <value>Toggle</value>
+  </data>
+  <data name="Actions.SetOrientation.Portrait" xml:space="preserve">
+    <value>Portrait</value>
+  </data>
+  <data name="Actions.SetOrientation.Landscape" xml:space="preserve">
+    <value>Landscape</value>
+  </data>
+  <data name="Actions.SetOrientation.InvalidChoice" xml:space="preserve">
+    <value>Choose toggle, portrait or landscape.</value>
+  </data>
+  <data name="Actions.SetOrientation.NoKindle" xml:space="preserve">
+    <value>No Kindle is connected.</value>
+  </data>
+  <data name="Actions.SetFrontlight.Name" xml:space="preserve">
+    <value>Set Kindle front light</value>
+  </data>
+  <data name="Actions.SetFrontlight.Description" xml:space="preserve">
+    <value>Changes the brightness of the Kindle's front light.</value>
+  </data>
+  <data name="Actions.SetFrontlight.Mode" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Actions.SetFrontlight.ModeSet" xml:space="preserve">
+    <value>Set to level</value>
+  </data>
+  <data name="Actions.SetFrontlight.ModeUp" xml:space="preserve">
+    <value>Brighter</value>
+  </data>
+  <data name="Actions.SetFrontlight.ModeDown" xml:space="preserve">
+    <value>Darker</value>
+  </data>
+  <data name="Actions.SetFrontlight.ModeOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Actions.SetFrontlight.ModeOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Actions.SetFrontlight.ModeToggle" xml:space="preserve">
+    <value>Toggle on and off</value>
+  </data>
+  <data name="Actions.SetFrontlight.Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Actions.SetFrontlight.LevelDescription" xml:space="preserve">
+    <value>Brightness in percent, used by Set to level.</value>
+  </data>
+  <data name="Actions.SetFrontlight.InvalidMode" xml:space="preserve">
+    <value>Choose how the front light should change.</value>
+  </data>
+  <data name="Actions.SetFrontlight.NoAnswer" xml:space="preserve">
+    <value>The Kindle did not confirm the change in time.</value>
+  </data>
+  <data name="Actions.SetFrontlight.Unsupported" xml:space="preserve">
+    <value>This Kindle's front light cannot be controlled.</value>
+  </data>
+  <data name="Pairing.Title" xml:space="preserve">
+    <value>Pair a Kindle</value>
+  </data>
+  <data name="Pairing.Message" xml:space="preserve">
+    <value>Enter {code} on {name} to connect it to this Macro Deck. The code expires in two minutes.</value>
+  </data>
+</root>

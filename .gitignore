@@ -1,0 +1,14 @@
+.dev-state/
+bin/
+obj/
+kindle-root/macrodeck/config.json
+.DS_Store
+# Built client binary and dry-run output
+kindle-root/macrodeck/macrodeck-kindle
+client/macrodeck-kindle
+client/frame.png
+# Per-device state written by the client
+kindle-root/macrodeck/hosts.json*
+kindle-root/macrodeck/*.log
+# Slicer run output
+stand/result.json
