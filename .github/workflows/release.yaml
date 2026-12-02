@@ -13,7 +13,8 @@ permissions:
   contents: read
 
 env:
-  VERSION: ${{ inputs.version || github.ref_name }}
+  # Not VERSION: MSBuild reads environment variables as properties, and v1.0.0 is no valid package version.
+  RELEASE_VERSION: ${{ inputs.version || github.ref_name }}
   # The CLI version must equal the SDK packages pinned in plugin/Directory.Packages.props.
   MACRODECK_CLI_VERSION: 3.1.0-beta.5
 
@@ -33,12 +34,12 @@ jobs:
       - name: Build for the Kindle
         working-directory: client
         run: |
-          version="${VERSION#v}"
+          version="${RELEASE_VERSION#v}"
           GOOS=linux GOARCH=arm GOARM=7 CGO_ENABLED=0 go build -trimpath \
             -ldflags="-s -w -X main.version=$version" -o ../kindle-root/macrodeck/macrodeck-kindle .
       - name: Package the Kindle files
         run: |
-          version="${VERSION#v}"
+          version="${RELEASE_VERSION#v}"
           mkdir -p dist
           cd kindle-root && zip -r "../dist/macro-deck-kindle-$version.zip" macrodeck documents -x '*/config.json' '*/.DS_Store'
       - uses: actions/upload-artifact@v7
@@ -50,25 +51,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v6
+      - uses: Macro-Deck-App/GitHub-Actions/actions/setup-plugin-cli@v1
         with:
-          global-json-file: plugin/global.json
+          cli-version: ${{ env.MACRODECK_CLI_VERSION }}
       - name: Test
         working-directory: plugin
-        run: |
-          dotnet restore -v normal
-          dotnet test -c Release --no-restore
-      - name: Install the Macro Deck plugin CLI
-        run: dotnet tool install --global MacroDeck.Plugin.Cli --version "$MACRODECK_CLI_VERSION"
-      - name: Set the plugin version
-        run: |
-          version="${VERSION#v}"
-          jq --arg v "$version" '.version = $v' plugin/src/KindleBridge/manifest.json > manifest.tmp
-          mv manifest.tmp plugin/src/KindleBridge/manifest.json
-      - name: Build the plugin package
-        run: |
-          macrodeck-plugin build --source plugin/src/KindleBridge --output dist
-          macrodeck-plugin validate --artifact dist/*.macroDeckPlugin
+        run: dotnet test -c Release
+      - id: build
+        uses: Macro-Deck-App/GitHub-Actions/actions/build-plugin@v1
+        with:
+          source: plugin/src/KindleBridge
+          version: ${{ env.RELEASE_VERSION }}
+          output-directory: dist
+      - name: Validate the package
+        run: macrodeck-plugin validate --artifact "${{ steps.build.outputs.package-path }}"
       - uses: actions/upload-artifact@v7
         with:
           name: plugin
@@ -80,7 +76,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Package the stand
         run: |
-          version="${VERSION#v}"
+          version="${RELEASE_VERSION#v}"
           mkdir -p dist
           cp stand/output/macro-deck-kindle-stand_P1S-3-plates.3mf dist/
           zip -j "dist/macro-deck-kindle-stand-files-$version.zip" stand/output/* stand/README.md
@@ -103,5 +99,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v${VERSION#v}" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Macro Deck for Kindle ${VERSION#v}" --generate-notes --prerelease
+          gh release create "v${RELEASE_VERSION#v}" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Macro Deck for Kindle ${RELEASE_VERSION#v}" --generate-notes --prerelease
